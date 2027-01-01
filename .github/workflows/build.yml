@@ -14,7 +14,8 @@ jobs:
         with:
           name: smartmobs-mod
           path: build/libs/*.jar
-      - if: failure()
+      - name: launch test
         run: |
-          CP=$(find ~/.gradle .gradle -name '*.jar' | tr '\n' ':')
-          for c in net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement; do javap -cp "$CP" $c || true; done
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-vulkan-drivers >/dev/null
+          timeout 240 xvfb-run -a ./gradlew runClient > run.log 2>&1 || true
+          grep -nE "smartmobs|Mixin|Exception|ERROR|Sound engine|Created:|Backend" run.log | head -120
