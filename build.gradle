@@ -10,3 +10,4 @@ processResources {
 	filesMatching("fabric.mod.json") { expand "version": version }
 }
 tasks.withType(JavaCompile).configureEach { options.release = 25 }
+loom { runs { client { vmArg "-Dfabric.client.gametest" } } }
