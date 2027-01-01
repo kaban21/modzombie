@@ -47,7 +47,11 @@ public class SmartMobs implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModItems.init();
+		Health.init();
+		Limbs.init();
 		ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
+			if (entity instanceof Monster m && isOurs(m)) Limbs.apply(m);
 			if (entity instanceof Monster mob && isOurs(mob) && !mob.entityTags().contains(DONE)) fresh.add(mob);
 			if (entity instanceof AbstractArrow arrow && arrow.tickCount == 0
 					&& arrow.getOwner() instanceof AbstractSkeleton) arrows.add(arrow);
@@ -80,6 +84,8 @@ public class SmartMobs implements ModInitializer {
 		}
 		for (Monster m : mobs) {
 			int clock = m.tickCount + m.getId();
+			if (m.getTarget() != null && Body.down(m.getTarget())) m.setTarget(null);
+			if ((Body.lost(m) & Limbs.HEAD) != 0) continue;
 			if (clock % 20 == 0) chooseTarget(level, m, mobs);
 			if (m.getTarget() == null) {
 				if (clock % 60 == 0) goToLight(level, m);
@@ -156,7 +162,7 @@ public class SmartMobs implements ModInitializer {
 		ServerPlayer best = null;
 		double bestScore = Double.MAX_VALUE;
 		for (ServerPlayer p : level.players()) {
-			if (p.isCreative() || p.isSpectator() || !p.isAlive()) continue;
+			if (p.isCreative() || p.isSpectator() || !p.isAlive() || Body.down(p)) continue;
 			double d = m.distanceTo(p);
 			if (d > RANGE) continue;
 			double score = d + p.getHealth();

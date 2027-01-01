@@ -1,3 +1,1 @@
-{"schemaVersion":1,"id":"smartmobs","version":"${version}","name":"Кровавая ночь","environment":"*",
-"entrypoints":{"main":["com.kaban.smartmobs.SmartMobs"]},
-"depends":{"fabricloader":">=0.20.1","minecraft":"~26.4.1","java":">=25","fabric-api":"*"}}
+{"schemaVersion": 1, "id": "smartmobs", "version": "${version}", "name": "Кровавая ночь", "environment": "*", "entrypoints": {"main": ["com.kaban.smartmobs.SmartMobs"], "client": ["com.kaban.smartmobs.Client"]}, "depends": {"fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*"}, "mixins": ["smartmobs.mixins.json"]}
