@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -18,4 +20,6 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-vulkan-drivers >/dev/null
           timeout 240 xvfb-run -a ./gradlew runClient > run.log 2>&1 || true
-          grep -E "smartmobs:|kaban|InvalidInjection|MixinApply|Mixin apply|ERROR\]|Caused by|Exception:|recipe|gametest" run.log | grep -vE "narrator|Narrator|OpenAL|Realms|flite|Reloading Resource" | cut -c1-300 | head -60
+          grep -E "smartmobs:|kaban|InvalidInjection|MixinApply|Mixin apply|ERROR\]|Caused by|Exception:|recipe|gametest" run.log | grep -vE "narrator|Narrator|OpenAL|Realms|flite|Reloading Resource|World loading" | cut -c1-300 | head -80
+          echo "TAIL"; grep -c . run.log; grep -E "BUILD|Crash|crash|FAIL|Stopping|Screenshot|screenshot" run.log | cut -c1-200 | tail -15
+          mkdir shots; find . -path "*screenshots*" -name "*.png" -exec cp {} shots/ \;; cd shots; git init -q; git add -A; git -c user.name=ci -c user.email=ci@ci commit -qm shots; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:smoke
