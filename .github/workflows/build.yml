@@ -1,7 +1,5 @@
 name: build
 on: [push, workflow_dispatch]
-permissions:
-  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -16,9 +14,3 @@ jobs:
         with:
           name: smartmobs-mod
           path: build/libs/*.jar
-      - name: launch test
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-vulkan-drivers >/dev/null
-          timeout 240 xvfb-run -a ./gradlew runClient > run.log 2>&1 || true
-          grep -E "smartmobs|Missing|missing|InvalidInjection|Mixin apply|Caused by|BUILD" run.log | grep -vE "Reload|classes/java|flite" | cut -c1-300 | head -40
-          mkdir shots; find . -path "*screenshots*" -name "*.png" -exec cp {} shots/ \; ; cd shots; git init -q; git add -A; git -c user.name=ci -c user.email=ci@ci commit -qm shots; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:smoke
