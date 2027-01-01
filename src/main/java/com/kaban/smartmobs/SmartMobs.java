@@ -205,7 +205,7 @@ public class SmartMobs implements ModInitializer {
 		if (z.getMainHandItem().is(Items.FISHING_ROD) && ready(z, 100) && dist > 3 && dist < 14 && z.hasLineOfSight(target)) {
 			Vec3 pull = z.position().subtract(target.position()).normalize();
 			target.setDeltaMovement(pull.x * 1.1, 0.4, pull.z * 1.1);
-			target.hurtMarked = true;
+			if (target instanceof ServerPlayer sp) sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(sp));
 			for (int i = 1; i < 10; i++) {
 				Vec3 p = z.getEyePosition().lerp(target.position().add(0, 1, 0), i / 10.0);
 				level.sendParticles(ParticleTypes.CRIT, p.x, p.y, p.z, 1, 0, 0, 0, 0);
@@ -325,7 +325,6 @@ public class SmartMobs implements ModInitializer {
 			double dz = target.getZ() + move.z * flight - arrow.getZ();
 			double dy = target.getY(0.33) - arrow.getY() + Math.sqrt(dx * dx + dz * dz) * 0.16;
 			arrow.shoot(dx, dy, dz, 1.6f, 3f);
-			arrow.hurtMarked = true;
 			hiding.put(s.getUUID(), 30);
 		}
 	}
