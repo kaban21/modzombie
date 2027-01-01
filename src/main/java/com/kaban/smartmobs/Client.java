@@ -19,7 +19,7 @@ public class Client implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		HudElementRegistry.removeElement(VanillaHudElements.HEALTH_BAR);
-		HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Body.id("body"), (g, delta) -> hud(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Body.id("body"), Client::hud);
 		UseItemCallback.EVENT.register((player, level, hand) -> {
 			if (!level.isClientSide() || hand != InteractionHand.MAIN_HAND || !medicine(player.getItemInHand(hand))) return InteractionResult.PASS;
 			Minecraft.getInstance().setScreenAndShow(new HealScreen(player));
