@@ -5,7 +5,7 @@ import com.kaban.smartmobs.Limbs;
 import net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.monster.creeper.CreeperModel;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.entity.state.CreeperRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,8 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(CreeperModel.class)
 public class CreeperModelMixin {
-	@Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)V", at = @At("TAIL"))
-	private void smartmobs$hide(LivingEntityRenderState state, CallbackInfo ci) {
+	@Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/CreeperRenderState;)V", at = @At("TAIL"))
+	private void smartmobs$hide(CreeperRenderState state, CallbackInfo ci) {
 		Integer value = ((FabricRenderState) state).getData(Client.LOST);
 		int lost = value == null ? 0 : value;
 		hide("head", lost, Limbs.HEAD);
