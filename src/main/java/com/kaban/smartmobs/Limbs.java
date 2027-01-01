@@ -3,6 +3,7 @@ package com.kaban.smartmobs;
 import java.util.*;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -102,8 +103,11 @@ public final class Limbs {
 		ServerLevel level = (ServerLevel) mob.level();
 		int lost = Body.lost(mob) | part;
 		mob.setAttached(Body.LOST, lost);
-		ItemStack piece = new ItemStack(mob instanceof AbstractSkeleton ? Items.BONE
-				: mob instanceof Spider ? Items.STRING : mob instanceof Creeper ? Items.GUNPOWDER : Items.ROTTEN_FLESH);
+		String kind = mob instanceof AbstractSkeleton ? "skeleton" : mob instanceof Spider ? "spider"
+				: mob instanceof Creeper ? "creeper" : "zombie";
+		String limb = mob instanceof Spider ? "leg" : part == HEAD ? "head" : part == ARM_L || part == ARM_R ? "arm" : "leg";
+		ItemStack piece = new ItemStack(Items.STICK);
+		piece.set(DataComponents.ITEM_MODEL, Body.id(kind + "_" + limb));
 		ItemEntity item = new ItemEntity(level, mob.getX(), mob.getY() + 1, mob.getZ(), piece,
 				RANDOM.nextDouble() * 0.4 - 0.2, 0.35, RANDOM.nextDouble() * 0.4 - 0.2);
 		item.setNeverPickUp();

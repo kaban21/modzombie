@@ -1,0 +1,1 @@
+{"sources": [{"type": "minecraft:single", "resource": "minecraft:entity/zombie/zombie"}, {"type": "minecraft:single", "resource": "minecraft:entity/skeleton/skeleton"}, {"type": "minecraft:single", "resource": "minecraft:entity/creeper/creeper"}, {"type": "minecraft:single", "resource": "minecraft:entity/spider/spider"}]}
