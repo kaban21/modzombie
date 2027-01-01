@@ -20,6 +20,6 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-vulkan-drivers >/dev/null
           timeout 240 xvfb-run -a ./gradlew runClient > run.log 2>&1 || true
-          J=$(find . ~/.gradle -name 'minecraft-merged*26.4.1.jar' | head -1); unzip -l $J | grep -oE 'textures/entity/(zombie|skeleton|creeper|spider)/[a-z_]+\.png' | sed 's/^/TEX /'
+          J=$(find . ~/.gradle -name "minecraft-merged*26.4.1.jar" | head -1); for m in creeper.CreeperModel spider.SpiderModel; do javap -cp $J net.minecraft.client.model.monster.$m | sed "s/^/TEX /"; done
           grep -E "smartmobs|Missing|missing|InvalidInjection|Mixin apply|Caused by|BUILD" run.log | grep -vE "Reload|classes/java|flite" | cut -c1-300 | head -40
           mkdir shots; find . -path "*screenshots*" -name "*.png" -exec cp {} shots/ \; ; cd shots; git init -q; git add -A; git -c user.name=ci -c user.email=ci@ci commit -qm shots; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:smoke
